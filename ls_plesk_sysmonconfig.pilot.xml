@@ -1930,6 +1930,14 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ProcessCreate onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk Monitoring cloud alerts scheduled task">
+          <ParentImage condition="is">C:\Windows\System32\svchost.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <ParentCommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule</ParentCommandLine>
+          <CommandLine condition="is">"C:\Windows\system32\cmd.exe" /c ""C:\Program Files (x86)\Plesk\admin\bin\runtask.exe" "--user=psaadm" "--application=C:\Program Files (x86)\Plesk\/admin/engine/php.exe" "--parameters=-dauto_prepend_file=sdk.php \"C:\Program Files ^(x86^)\Plesk\admin\plib\modules\monitoring\scripts\cloud-alerts.php\"""</CommandLine>
+          <ParentUser condition="is">NT AUTHORITY\SYSTEM</ParentUser>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and" name="Zabbix MailEnable bad queue statistics">
           <ParentImage condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</ParentImage>
           <Image condition="is">C:\Windows\System32\cmd.exe</Image>
