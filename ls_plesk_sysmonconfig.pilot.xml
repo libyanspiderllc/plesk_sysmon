@@ -146,6 +146,13 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ProcessAccess onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk Health Monitor full access to RRDtool">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+          <GrantedAccess condition="is">0x1FFFFF</GrantedAccess>
+        </Rule>
         <SourceImage condition="is">C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe</SourceImage>
         <SourceImage condition="contains all">C:\Program Files;\Common Files\Adobe\AdobeGCClient\AGMService.exe</SourceImage>
         <SourceImage condition="is">C:\Program Files (x86)\Adobe\Acrobat DC\Acrobat\Acrobat.exe</SourceImage>
