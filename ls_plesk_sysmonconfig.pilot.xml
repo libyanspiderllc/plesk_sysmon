@@ -2987,6 +2987,11 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <DnsQuery onmatch="exclude">
+        <Rule groupRelation="and" name="Firefox telemetry DNS query returned no records">
+          <Image condition="is">C:\Program Files\Mozilla Firefox\firefox.exe</Image>
+          <QueryName condition="is">prod.ingestion-edge.prod.dataservices.mozgcp.net</QueryName>
+          <QueryStatus condition="is">9501</QueryStatus>
+        </Rule>
         <QueryName condition="end with">.1rx.io</QueryName>
         <!--Ads-->
         <QueryName condition="end with">.2mdn.net</QueryName>
