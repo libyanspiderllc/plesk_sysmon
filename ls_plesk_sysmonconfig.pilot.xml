@@ -4394,6 +4394,12 @@
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\perl\bin\perl.exe</TargetImage>
         </Rule>
+        <Rule groupRelation="and" name="Plesk web statistics executor to Windows command shell">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
+          <TargetImage condition="is">C:\Windows\SysWOW64\cmd.exe</TargetImage>
+          <SourceUser condition="end with">\Plesk Administrator</SourceUser>
+          <TargetUser condition="end with">\Plesk Administrator</TargetUser>
+        </Rule>
         <Rule groupRelation="and" name="Plesk Health Monitor to RRDtool">
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
