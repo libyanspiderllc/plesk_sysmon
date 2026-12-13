@@ -4400,6 +4400,12 @@
           <SourceUser condition="end with">\Plesk Administrator</SourceUser>
           <TargetUser condition="end with">\Plesk Administrator</TargetUser>
         </Rule>
+        <Rule groupRelation="and" name="Plesk web statistics executor to Webalizer">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\Additional\Webalizer\bin\webalizer.exe</TargetImage>
+          <SourceUser condition="end with">\Plesk Administrator</SourceUser>
+          <TargetUser condition="end with">\Plesk Administrator</TargetUser>
+        </Rule>
         <Rule groupRelation="and" name="Plesk Health Monitor to RRDtool">
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
