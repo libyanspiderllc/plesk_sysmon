@@ -4400,6 +4400,12 @@
           <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
           <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
         </Rule>
+        <Rule groupRelation="and" name="Plesk service to scheduled task manager">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\plesksrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
       </CreateRemoteThread>
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
