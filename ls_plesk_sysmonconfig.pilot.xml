@@ -4430,6 +4430,12 @@
           <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
           <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
         </Rule>
+        <Rule groupRelation="and" name="Windows command shell to Installatron curl">
+          <SourceImage condition="is">C:\Windows\System32\cmd.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Installatron\lib\curl.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
       </CreateRemoteThread>
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
