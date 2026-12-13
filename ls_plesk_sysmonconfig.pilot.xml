@@ -4424,6 +4424,12 @@
           <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
           <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
         </Rule>
+        <Rule groupRelation="and" name="Kaspersky Network Agent to klcsldcl">
+          <SourceImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klnagent.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klcsldcl.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
       </CreateRemoteThread>
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
