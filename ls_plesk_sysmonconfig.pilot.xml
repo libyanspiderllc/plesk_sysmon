@@ -868,6 +868,12 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <RegistryEvent onmatch="exclude">
+        <Rule groupRelation="and" name="Firefox BAM execution bookkeeping">
+          <Image condition="is">C:\Program Files\Mozilla Firefox\firefox.exe</Image>
+          <EventType condition="is">SetValue</EventType>
+          <TargetObject condition="begin with">HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\</TargetObject>
+          <TargetObject condition="end with">\Program Files\Mozilla Firefox\firefox.exe</TargetObject>
+        </Rule>
         <!--Cisco:Anyconnect ISE Posture module-->
         <Image condition="is">C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client\aciseposture.exe</Image>
         <!--Cisco:Anyconnect VPN Agent-->
