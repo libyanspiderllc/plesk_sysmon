@@ -1923,6 +1923,12 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ProcessCreate onmatch="exclude">
+        <Rule groupRelation="and" name="Zabbix MailEnable bad queue statistics">
+          <ParentImage condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <CommandLine condition="is">cmd /C "powershell.exe -ExecutionPolicy Bypass -File "C:\Program Files\Zabbix Agent\Scripts\MEQueuebadStats.ps1""</CommandLine>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and">
           <Image condition="end with">AcroRd32.exe</Image>
           <CommandLine condition="contains any">/CR;channel=</CommandLine>
