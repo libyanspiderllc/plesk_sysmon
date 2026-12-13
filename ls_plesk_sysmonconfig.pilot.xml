@@ -4361,6 +4361,12 @@
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\perl\bin\perl.exe</TargetImage>
         </Rule>
+        <Rule groupRelation="and" name="Plesk Health Monitor to RRDtool">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
       </CreateRemoteThread>
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
