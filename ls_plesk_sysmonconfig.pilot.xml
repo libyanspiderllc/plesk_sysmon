@@ -4146,6 +4146,13 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ImageLoad onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk scheduled task manager loads Microsoft CLR JIT">
+          <Image condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</Image>
+          <ImageLoaded condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\clrjit.dll</ImageLoaded>
+          <Signature condition="is">Microsoft Corporation</Signature>
+          <SignatureStatus condition="is">Valid</SignatureStatus>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and">
           <Image condition="is">C:\Windows\System32\cscript.exe</Image>
           <OriginalFileName condition="is">scrobj.dll</OriginalFileName>
