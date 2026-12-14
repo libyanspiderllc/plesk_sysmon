@@ -4429,6 +4429,7 @@
           <TargetUser condition="end with">\Plesk Administrator</TargetUser>
         </Rule>
         <SourceImage condition="is" name="Plesk Health Monitor remote threads">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
+        <SourceImage condition="is" name="Wazuh agent remote threads">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</SourceImage>
         <Rule groupRelation="and" name="Plesk service to scheduled task manager">
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\plesksrv.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</TargetImage>
