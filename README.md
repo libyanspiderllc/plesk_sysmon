@@ -1,6 +1,8 @@
-# Install Sysmon on a Windows Plesk server
+# Install and update Sysmon on a Windows Plesk server
 
 Use this runbook on a Windows Server 2019, 2022, or 2025 host. Open **PowerShell as Administrator**.
+
+If Sysmon is already installed and you only need to update its configuration, start at step 2.
 
 ## 1. Download and extract Sysmon
 
@@ -28,24 +30,59 @@ Get-AuthenticodeSignature .\Sysmon64.exe |
 .\Sysmon64.exe -s
 ~~~
 
-## 2. Prepare the XML and install Sysmon
+## 2. Download and apply the configuration
 
-Copy [ls_plesk_sysmonconfig.xml](ls_plesk_sysmonconfig.xml) to **C:\Sysmon**. In the server copy, replace the existing archive directory entry with the line below. This reserves a separate directory at the root of each volume if deleted-file archiving is enabled later. [Microsoft Sysmon configuration reference](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
+Run this block for both fresh installs and configuration updates. It downloads [ls_plesk_sysmonconfig.xml](https://github.com/libyanspiderllc/plesk_sysmon/blob/main/ls_plesk_sysmonconfig.xml) from the repository’s **main** branch, checks that it is Sysmon XML, and saves it to **C:\Sysmon**. An existing local copy is backed up with a timestamp before replacement. 
 
-~~~xml
-<ArchiveDirectory>SysmonArchive</ArchiveDirectory>
-~~~
-
-For a **new installation**, run the following from **C:\Sysmon**. The **-accepteula** switch accepts the Sysinternals license terms. A reboot is unnecessary. [Microsoft installation guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#usage)
+The download block sets the local XML’s archive directory to **SysmonArchive** so deleted-file archiving, if enabled, has a separate directory. [Microsoft Sysmon configuration reference](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
 
 ~~~powershell
-.\Sysmon64.exe -accepteula -i .\ls_plesk_sysmonconfig.xml
+$installDir = 'C:\Sysmon'
+$configPath = Join-Path $installDir 'ls_plesk_sysmonconfig.xml'
+$download = @{
+    Uri = 'https://raw.githubusercontent.com/libyanspiderllc/plesk_sysmon/main/ls_plesk_sysmonconfig.xml'
+}
+
+New-Item -ItemType Directory -Path $installDir -Force -ErrorAction Stop | Out-Null
+$stagedPath = Join-Path $installDir ([guid]::NewGuid().ToString('N') + '.xml')
+
+try {
+    Invoke-WebRequest @download -UseBasicParsing -ErrorAction Stop -OutFile $stagedPath
+
+    $config = New-Object System.Xml.XmlDocument
+    $config.PreserveWhitespace = $true
+    $config.Load($stagedPath)
+    $archiveDirectory = $config.SelectSingleNode('/Sysmon/ArchiveDirectory')
+    if ($config.DocumentElement.Name -ne 'Sysmon' -or $null -eq $archiveDirectory) {
+        throw 'The downloaded file is missing the expected Sysmon configuration elements.'
+    }
+    $archiveDirectory.InnerText = 'SysmonArchive'
+    $config.Save($stagedPath)
+
+    if (Test-Path -LiteralPath $configPath -PathType Leaf) {
+        $backupPath = "$configPath.$(Get-Date -Format 'yyyyMMdd-HHmmssfff').bak"
+        [System.IO.File]::Replace($stagedPath, $configPath, $backupPath)
+        Write-Output "Previous configuration saved to $backupPath"
+    } else {
+        Move-Item -LiteralPath $stagedPath -Destination $configPath -ErrorAction Stop
+    }
+} finally {
+    if (Test-Path -LiteralPath $stagedPath) {
+        Remove-Item -LiteralPath $stagedPath
+    }
+}
 ~~~
 
-If **Sysmon is already installed**, save a copy of the currently deployed XML for rollback, then apply the pilot configuration.
+After the download succeeds, run the command for your installation type in the same PowerShell session. For a **new installation**, use the Sysmon executable extracted in step 1. The **-accepteula** switch accepts the Sysinternals license terms. A reboot is unnecessary. [Microsoft installation guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#usage)
 
 ~~~powershell
-.\Sysmon64.exe -c .\ls_plesk_sysmonconfig.xml
+& (Join-Path $installDir 'Sysmon64.exe') -accepteula -i $configPath
+~~~
+
+If **Sysmon is already installed**, make sure you have a copy of the currently deployed XML for rollback. The download backs up the XML in **C:\Sysmon**. If you applied the current configuration from another path, save that file too. Use the installed Sysmon executable to apply the downloaded XML. The example below uses the default standalone 64-bit service path. Adjust it if your installation uses a different executable. [Microsoft configuration update guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#examples)
+
+~~~powershell
+& "$env:windir\Sysmon64.exe" -c $configPath
 ~~~
 
 ## 3. Verify local logging
@@ -77,10 +114,10 @@ Rerun the smoke test and look for the event under the correct agent in Wazuh. Ch
 
 ## Rollback
 
-If you replaced an existing configuration, run the following from **C:\Sysmon**, using the path to the saved XML. Verify event ID 16.
+If you replaced an existing configuration, reapply the saved XML using the same installed executable as in step 2. Replace the example backup path with the path printed by the download command or the backup you saved separately. Verify event ID 16.
 
 ~~~powershell
-.\Sysmon64.exe -c "C:\path\to\previous-config.xml"
+& "$env:windir\Sysmon64.exe" -c 'C:\path\to\previous-config.xml'
 ~~~
 
 To remove a fresh installation, run the following from elevated PowerShell in **C:\Sysmon**. [Microsoft Sysmon commands](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#examples)
