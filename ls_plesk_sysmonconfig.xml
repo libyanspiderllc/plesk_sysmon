@@ -146,6 +146,13 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ProcessAccess onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk Health Monitor full access to RRDtool">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+          <GrantedAccess condition="is">0x1FFFFF</GrantedAccess>
+        </Rule>
         <SourceImage condition="is">C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe</SourceImage>
         <SourceImage condition="contains all">C:\Program Files;\Common Files\Adobe\AdobeGCClient\AGMService.exe</SourceImage>
         <SourceImage condition="is">C:\Program Files (x86)\Adobe\Acrobat DC\Acrobat\Acrobat.exe</SourceImage>
@@ -861,6 +868,12 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <RegistryEvent onmatch="exclude">
+        <Rule groupRelation="and" name="Firefox BAM execution bookkeeping">
+          <Image condition="is">C:\Program Files\Mozilla Firefox\firefox.exe</Image>
+          <EventType condition="is">SetValue</EventType>
+          <TargetObject condition="begin with">HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\</TargetObject>
+          <TargetObject condition="end with">\Program Files\Mozilla Firefox\firefox.exe</TargetObject>
+        </Rule>
         <!--Cisco:Anyconnect ISE Posture module-->
         <Image condition="is">C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client\aciseposture.exe</Image>
         <!--Cisco:Anyconnect VPN Agent-->
@@ -1923,6 +1936,27 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ProcessCreate onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk Monitoring cloud alerts scheduled task">
+          <ParentImage condition="is">C:\Windows\System32\svchost.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <ParentCommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule</ParentCommandLine>
+          <CommandLine condition="is">"C:\Windows\system32\cmd.exe" /c ""C:\Program Files (x86)\Plesk\admin\bin\runtask.exe" "--user=psaadm" "--application=C:\Program Files (x86)\Plesk\/admin/engine/php.exe" "--parameters=-dauto_prepend_file=sdk.php \"C:\Program Files ^(x86^)\Plesk\admin\plib\modules\monitoring\scripts\cloud-alerts.php\"""</CommandLine>
+          <ParentUser condition="is">NT AUTHORITY\SYSTEM</ParentUser>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
+        <Rule groupRelation="and" name="Zabbix MailEnable bad queue statistics">
+          <ParentImage condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <CommandLine condition="is">cmd /C "powershell.exe -ExecutionPolicy Bypass -File "C:\Program Files\Zabbix Agent\Scripts\MEQueuebadStats.ps1""</CommandLine>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
+        <Rule groupRelation="and" name="Zabbix SpamExperts configuration check">
+          <ParentImage condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <CommandLine condition="is">cmd /C "powershell -NoProfile -ExecutionPolicy bypass -File "C:\Program Files\Zabbix Agent\scripts\SpamExperts_config.ps1""</CommandLine>
+          <ParentUser condition="is">NT AUTHORITY\SYSTEM</ParentUser>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and">
           <Image condition="end with">AcroRd32.exe</Image>
           <CommandLine condition="contains any">/CR;channel=</CommandLine>
@@ -2966,6 +3000,11 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <DnsQuery onmatch="exclude">
+        <Rule groupRelation="and" name="Firefox telemetry DNS query returned no records">
+          <Image condition="is">C:\Program Files\Mozilla Firefox\firefox.exe</Image>
+          <QueryName condition="is">prod.ingestion-edge.prod.dataservices.mozgcp.net</QueryName>
+          <QueryStatus condition="is">9501</QueryStatus>
+        </Rule>
         <QueryName condition="end with">.1rx.io</QueryName>
         <!--Ads-->
         <QueryName condition="end with">.2mdn.net</QueryName>
@@ -3688,6 +3727,21 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <NetworkConnect onmatch="exclude">
+        <Rule groupRelation="and" name="MailEnable inbound SMTP on TCP port 25">
+          <Image condition="is">C:\Program Files (x86)\Mail Enable\Bin64\MESMTPC.exe</Image>
+          <Initiated condition="is">false</Initiated>
+          <Protocol condition="is">tcp</Protocol>
+          <DestinationPort condition="is">25</DestinationPort>
+        </Rule>
+        <Rule groupRelation="and" name="Zabbix loopback SMTP service check">
+          <Image condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</Image>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+          <Initiated condition="is">true</Initiated>
+          <Protocol condition="is">tcp</Protocol>
+          <DestinationPort condition="is">25</DestinationPort>
+          <SourceIp condition="is">127.0.0.1</SourceIp>
+          <DestinationIp condition="is">127.0.0.1</DestinationIp>
+        </Rule>
         <Image condition="end with">AppData\Roaming\Dropbox\bin\Dropbox.exe</Image>
         <!--Dropbox-->
         <Image condition="end with">winlogbeat.exe</Image>
@@ -4114,6 +4168,13 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <ImageLoad onmatch="exclude">
+        <Rule groupRelation="and" name="Plesk scheduled task manager loads Microsoft CLR JIT">
+          <Image condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</Image>
+          <ImageLoaded condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\clrjit.dll</ImageLoaded>
+          <Signature condition="is">Microsoft Corporation</Signature>
+          <SignatureStatus condition="is">Valid</SignatureStatus>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and">
           <Image condition="is">C:\Windows\System32\cscript.exe</Image>
           <OriginalFileName condition="is">scrobj.dll</OriginalFileName>
@@ -4351,6 +4412,54 @@
         <!--COMMENT:	Monitor for processes injecting code into other processes. Often used by malware to cloak their actions.
 				Exclude mostly-safe sources and log anything else.-->
         <SourceImage condition="is">C:\Windows\System32\wbem\WmiPrvSE.exe</SourceImage>
+        <Rule groupRelation="and" name="Plesk web statistics executor to bundled Perl">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\perl\bin\perl.exe</TargetImage>
+        </Rule>
+        <Rule groupRelation="and" name="Plesk web statistics executor to Windows command shell">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
+          <TargetImage condition="is">C:\Windows\SysWOW64\cmd.exe</TargetImage>
+          <SourceUser condition="end with">\Plesk Administrator</SourceUser>
+          <TargetUser condition="end with">\Plesk Administrator</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Plesk web statistics executor to Webalizer">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\web_statistics_executor.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\Additional\Webalizer\bin\webalizer.exe</TargetImage>
+          <SourceUser condition="end with">\Plesk Administrator</SourceUser>
+          <TargetUser condition="end with">\Plesk Administrator</TargetUser>
+        </Rule>
+        <SourceImage condition="is" name="Plesk Health Monitor remote threads">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
+        <SourceImage condition="is" name="Wazuh agent remote threads">C:\Program Files (x86)\ossec-agent\wazuh-agent.exe</SourceImage>
+        <Rule groupRelation="and" name="Plesk service to scheduled task manager">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\plesksrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Plesk service to File Manager">
+          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\plesksrv.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\filemng.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Kaspersky Network Agent to klcsldcl">
+          <SourceImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klnagent.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klcsldcl.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Kaspersky Network Agent to Up2Date">
+          <SourceImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klnagent.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\Up2Date.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Windows command shell to Installatron curl">
+          <SourceImage condition="is">C:\Windows\System32\cmd.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Installatron\lib\curl.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
       </CreateRemoteThread>
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
