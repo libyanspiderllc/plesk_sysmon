@@ -3733,6 +3733,15 @@
           <Protocol condition="is">tcp</Protocol>
           <DestinationPort condition="is">25</DestinationPort>
         </Rule>
+        <Rule groupRelation="and" name="Zabbix loopback SMTP service check">
+          <Image condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</Image>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+          <Initiated condition="is">true</Initiated>
+          <Protocol condition="is">tcp</Protocol>
+          <DestinationPort condition="is">25</DestinationPort>
+          <SourceIp condition="is">127.0.0.1</SourceIp>
+          <DestinationIp condition="is">127.0.0.1</DestinationIp>
+        </Rule>
         <Image condition="end with">AppData\Roaming\Dropbox\bin\Dropbox.exe</Image>
         <!--Dropbox-->
         <Image condition="end with">winlogbeat.exe</Image>
