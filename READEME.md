@@ -1,6 +1,6 @@
 # Install Sysmon on a Windows Plesk server
 
-Use this runbook on a Windows Server 2019, 2022, or 2025 pilot host. Open **PowerShell as Administrator**.
+Use this runbook on a Windows Server 2019, 2022, or 2025 host. Open **PowerShell as Administrator**.
 
 ## 1. Download and extract Sysmon
 
@@ -28,9 +28,9 @@ Get-AuthenticodeSignature .\Sysmon64.exe |
 .\Sysmon64.exe -s
 ~~~
 
-## 2. Prepare the pilot XML and install Sysmon
+## 2. Prepare the XML and install Sysmon
 
-Copy [ls_plesk_sysmonconfig.pilot.xml](ls_plesk_sysmonconfig.pilot.xml) to **C:\Sysmon**. In the server copy, replace the existing archive directory entry with the line below. This reserves a separate directory at the root of each volume if deleted-file archiving is enabled later. [Microsoft Sysmon configuration reference](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
+Copy [ls_plesk_sysmonconfig.xml](ls_plesk_sysmonconfig.xml) to **C:\Sysmon**. In the server copy, replace the existing archive directory entry with the line below. This reserves a separate directory at the root of each volume if deleted-file archiving is enabled later. [Microsoft Sysmon configuration reference](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
 
 ~~~xml
 <ArchiveDirectory>SysmonArchive</ArchiveDirectory>
@@ -39,13 +39,13 @@ Copy [ls_plesk_sysmonconfig.pilot.xml](ls_plesk_sysmonconfig.pilot.xml) to **C:\
 For a **new installation**, run the following from **C:\Sysmon**. The **-accepteula** switch accepts the Sysinternals license terms. A reboot is unnecessary. [Microsoft installation guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#usage)
 
 ~~~powershell
-.\Sysmon64.exe -accepteula -i .\ls_plesk_sysmonconfig.pilot.xml
+.\Sysmon64.exe -accepteula -i .\ls_plesk_sysmonconfig.xml
 ~~~
 
 If **Sysmon is already installed**, save a copy of the currently deployed XML for rollback, then apply the pilot configuration.
 
 ~~~powershell
-.\Sysmon64.exe -c .\ls_plesk_sysmonconfig.pilot.xml
+.\Sysmon64.exe -c .\ls_plesk_sysmonconfig.xml
 ~~~
 
 ## 3. Verify local logging
@@ -77,13 +77,13 @@ Rerun the smoke test and look for the event under the correct agent in Wazuh. Ch
 
 ## Rollback
 
-If the pilot replaced an existing configuration, run the following from **C:\Sysmon**, using the path to the saved XML. Verify event ID 16.
+If you replaced an existing configuration, run the following from **C:\Sysmon**, using the path to the saved XML. Verify event ID 16.
 
 ~~~powershell
 .\Sysmon64.exe -c "C:\path\to\previous-config.xml"
 ~~~
 
-To remove a fresh pilot installation, run the following from elevated PowerShell in **C:\Sysmon**. [Microsoft Sysmon commands](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#examples)
+To remove a fresh installation, run the following from elevated PowerShell in **C:\Sysmon**. [Microsoft Sysmon commands](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#examples)
 
 ~~~powershell
 .\Sysmon64.exe -u
