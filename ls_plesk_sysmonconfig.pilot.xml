@@ -1950,6 +1950,13 @@
           <CommandLine condition="is">cmd /C "powershell.exe -ExecutionPolicy Bypass -File "C:\Program Files\Zabbix Agent\Scripts\MEQueuebadStats.ps1""</CommandLine>
           <User condition="is">NT AUTHORITY\SYSTEM</User>
         </Rule>
+        <Rule groupRelation="and" name="Zabbix SpamExperts configuration check">
+          <ParentImage condition="is">C:\Program Files\Zabbix Agent\zabbix_agentd.exe</ParentImage>
+          <Image condition="is">C:\Windows\System32\cmd.exe</Image>
+          <CommandLine condition="is">cmd /C "powershell -NoProfile -ExecutionPolicy bypass -File "C:\Program Files\Zabbix Agent\scripts\SpamExperts_config.ps1""</CommandLine>
+          <ParentUser condition="is">NT AUTHORITY\SYSTEM</ParentUser>
+          <User condition="is">NT AUTHORITY\SYSTEM</User>
+        </Rule>
         <Rule groupRelation="and">
           <Image condition="end with">AcroRd32.exe</Image>
           <CommandLine condition="contains any">/CR;channel=</CommandLine>
