@@ -4428,12 +4428,7 @@
           <SourceUser condition="end with">\Plesk Administrator</SourceUser>
           <TargetUser condition="end with">\Plesk Administrator</TargetUser>
         </Rule>
-        <Rule groupRelation="and" name="Plesk Health Monitor to RRDtool">
-          <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
-          <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\rrdtool.exe</TargetImage>
-          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
-          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
-        </Rule>
+        <SourceImage condition="is" name="Plesk Health Monitor remote threads">C:\Program Files (x86)\Plesk\admin\bin\Parallels.MonitorSrv.exe</SourceImage>
         <Rule groupRelation="and" name="Plesk service to scheduled task manager">
           <SourceImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\plesksrv.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Plesk\admin\bin\crontabmng.exe</TargetImage>
@@ -4449,6 +4444,12 @@
         <Rule groupRelation="and" name="Kaspersky Network Agent to klcsldcl">
           <SourceImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klnagent.exe</SourceImage>
           <TargetImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klcsldcl.exe</TargetImage>
+          <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
+          <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
+        </Rule>
+        <Rule groupRelation="and" name="Kaspersky Network Agent to Up2Date">
+          <SourceImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\klnagent.exe</SourceImage>
+          <TargetImage condition="is">C:\Program Files (x86)\Kaspersky Lab\NetworkAgent\Up2Date.exe</TargetImage>
           <SourceUser condition="is">NT AUTHORITY\SYSTEM</SourceUser>
           <TargetUser condition="is">NT AUTHORITY\SYSTEM</TargetUser>
         </Rule>
