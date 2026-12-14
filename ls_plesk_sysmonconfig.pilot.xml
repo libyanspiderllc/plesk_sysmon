@@ -3720,6 +3720,12 @@
     </RuleGroup>
     <RuleGroup groupRelation="or" name="">
       <NetworkConnect onmatch="exclude">
+        <Rule groupRelation="and" name="MailEnable inbound SMTP on TCP port 25">
+          <Image condition="is">C:\Program Files (x86)\Mail Enable\Bin64\MESMTPC.exe</Image>
+          <Initiated condition="is">false</Initiated>
+          <Protocol condition="is">tcp</Protocol>
+          <DestinationPort condition="is">25</DestinationPort>
+        </Rule>
         <Image condition="end with">AppData\Roaming\Dropbox\bin\Dropbox.exe</Image>
         <!--Dropbox-->
         <Image condition="end with">winlogbeat.exe</Image>
